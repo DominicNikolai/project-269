@@ -1,0 +1,49 @@
+// @import compass
+
+@import url(https://fonts.googleapis.com/css?family=Russo+One);
+
+body {
+  background: #000;
+  overflow: hidden;
+}
+
+svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+.demo--text {
+  font: 16em/1 'Russo One', Impact;
+  letter-spacing: 0.05em;
+}
+$anim-cells-colors: yellowgreen, deeppink, royalblue, gold, orangered, yellow,
+  lightseagreen, orange, darkviolet, skyblue, magenta, mediumslateblue, lightgreen,
+  tomato, chartreuse;
+$anim-cells-max: length($anim-cells-colors);
+$anim-cells-time: 20s;
+$anim-cells-step: $anim-cells-time/$anim-cells-max;
+
+.g-anim-cells rect {
+  fill: chartreuse;
+  animation: anim-cells $anim-cells-time infinite linear;
+
+  @for $item from 1 through $anim-cells-max {
+    $fill-color: nth($anim-cells-colors, $item);
+
+    &:nth-child(#{$item}) {
+      // fill: $fill-color;
+      animation-delay: -$anim-cells-step * $item;
+    }
+  }
+}
+
+@keyframes anim-cells {
+  @for $item from 1 through $anim-cells-max {
+    $perc: percentage(100 / $anim-cells-max * $item/100);
+    $fill-color: nth($anim-cells-colors, $item);
+
+    #{$perc} {
+      fill: $fill-color;
+    }
+  }
+}
